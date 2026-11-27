@@ -1542,78 +1542,8 @@ select option {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Press Honor Banner (Base Styles)
    ========================================================================== */
-@media (max-width: 1024px) {
-  .hero-grid, .about-grid, .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 50px;
-  }
-  
-  .hero-stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .gallery-item:nth-child(1), .gallery-item:nth-child(2) {
-    grid-column: span 2;
-  }
-}
-
-@media (max-width: 768px) {
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: #141411;
-    flex-direction: column;
-    padding: 30px;
-    gap: 20px;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .nav-links.active {
-    display: flex;
-  }
-
-  .nav-toggle {
-    display: flex;
-  }
-
-  .form-row, .form-buttons-row {
-    grid-template-columns: 1fr;
-  }
-
-  .badge-top-right {
-    right: 0;
-  }
-
-  .badge-bottom-left {
-    left: 0;
-  }
-
-  .about-images {
-    grid-template-columns: 1fr;
-  }
-
-  .floating-whatsapp .whatsapp-btn-text {
-    display: none;
-  }
-
-  .floating-whatsapp {
-    padding: 16px;
-    bottom: 20px;
-    right: 20px;
-  }
-}
-
-
-/* Press Honor Banner */
 .press-feature-banner {
   background: linear-gradient(135deg, rgba(211, 134, 90, 0.16) 0%, rgba(20, 20, 17, 0.95) 100%);
   border: 1px solid var(--border-accent);
@@ -1669,4 +1599,618 @@ select option {
   color: var(--color-rust);
   margin-top: 6px;
   letter-spacing: 0.5px;
+}
+
+/* Hamburger Active Animation */
+.nav-toggle.active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.nav-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+/* Tablets (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .hero-grid, .about-grid, .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .gallery-item:nth-child(1), .gallery-item:nth-child(2) {
+    grid-column: span 2;
+  }
+  
+  .pillars-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+/* Mobile Devices & Small Tablets (max-width: 768px) */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+  }
+
+  .container {
+    padding: 0 20px;
+  }
+
+  .section {
+    padding: 72px 0;
+  }
+
+  .section-header {
+    margin-bottom: 36px;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 5.5vw, 2.2rem);
+  }
+
+  .section-subtitle {
+    font-size: 0.98rem;
+  }
+
+  /* Mobile Navigation Menu */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(15, 15, 12, 0.98);
+    backdrop-filter: blur(24px);
+    flex-direction: column;
+    padding: 24px 20px 32px;
+    gap: 14px;
+    border-bottom: 1px solid var(--border-accent);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.85);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-link {
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 10px 0;
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .nav-actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .nav-actions a {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding: 12px 20px;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* Hero Section */
+  .hero {
+    padding: 110px 0 60px;
+    min-height: auto;
+  }
+
+  .hero-grid {
+    gap: 40px;
+  }
+
+  .badge-pill {
+    padding: 6px 14px;
+    font-size: 0.7rem;
+    letter-spacing: 1.2px;
+    white-space: normal;
+    text-align: left;
+    margin-bottom: 18px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.1rem, 7vw, 2.85rem);
+    line-height: 1.15;
+    margin-bottom: 18px;
+  }
+
+  .hero-description {
+    font-size: 1.02rem;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .hero-actions .btn-primary,
+  .hero-actions .btn-whatsapp,
+  .hero-actions .btn-email {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    padding: 14px 20px;
+    font-size: 0.95rem;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding-top: 24px;
+  }
+
+  .stat-num {
+    font-size: 1.7rem;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+  }
+
+  .hero-image-frame {
+    max-width: 100%;
+  }
+
+  .hero-img {
+    height: 420px;
+    width: 100%;
+  }
+
+  .floating-badge {
+    padding: 8px 12px;
+    gap: 8px;
+    border-radius: 10px;
+    max-width: 250px;
+  }
+
+  .badge-icon {
+    font-size: 1.15rem;
+  }
+
+  .badge-title {
+    font-size: 0.8rem;
+  }
+
+  .badge-sub {
+    font-size: 0.68rem;
+  }
+
+  .badge-top-right {
+    top: 12px;
+    right: 12px;
+  }
+
+  .badge-bottom-left {
+    bottom: 12px;
+    left: 12px;
+  }
+
+  /* About Section */
+  .about-images {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .about-card-main img {
+    height: 360px;
+  }
+
+  .about-card-sub img {
+    height: 240px;
+  }
+
+  .experience-chip {
+    padding: 16px;
+  }
+
+  .about-lead {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .about-body {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+
+  .quote-box {
+    padding: 20px 16px;
+    margin-bottom: 28px;
+  }
+
+  .quote-text {
+    font-size: 0.98rem;
+  }
+
+  .certifications-inline {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  /* Pillars Section */
+  .pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .pillar-card {
+    padding: 28px 22px;
+  }
+
+  /* Flagships */
+  .year-toggle-wrap {
+    display: flex;
+    width: 100%;
+    max-width: 440px;
+    margin: 20px auto 0;
+    padding: 6px;
+  }
+
+  .year-toggle-btn {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    text-align: center;
+  }
+
+  .flagship-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  .flagship-card .card-media {
+    height: 240px;
+  }
+
+  .card-body {
+    padding: 22px 20px;
+  }
+
+  .action-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .action-item {
+    height: 220px;
+  }
+
+  /* Notable Events Filter Chips */
+  .filter-controls {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+    padding: 4px 4px 14px;
+    gap: 8px;
+    margin-bottom: 24px;
+    scrollbar-width: none;
+  }
+
+  .filter-controls::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+
+  .events-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .event-card {
+    padding: 20px 18px;
+  }
+
+  /* Gallery Grid */
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .gallery-item {
+    height: 270px;
+    grid-column: span 1 !important;
+  }
+
+  .gallery-overlay {
+    padding: 16px;
+  }
+
+  /* Reviews & Press */
+  .press-feature-banner {
+    padding: 28px 20px;
+    margin-bottom: 36px;
+    border-radius: var(--radius-md);
+  }
+
+  .press-banner-title {
+    font-size: 1.45rem;
+    line-height: 1.3;
+  }
+
+  .press-banner-text {
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+
+  .press-quote-highlight {
+    font-size: 0.92rem;
+    padding-left: 12px;
+  }
+
+  .reviews-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .review-card {
+    padding: 28px 22px;
+  }
+
+  /* Contact & Form */
+  .contact-lead {
+    font-size: 1.02rem;
+    margin-bottom: 24px;
+  }
+
+  .contact-method-card {
+    padding: 16px 18px;
+    gap: 14px;
+  }
+
+  .contact-form-card {
+    padding: 28px 20px;
+    border-radius: var(--radius-md);
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .form-buttons-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn-whatsapp-submit,
+  .btn-email-submit {
+    width: 100%;
+    justify-content: center;
+    padding: 15px 20px;
+    font-size: 0.95rem;
+  }
+
+  /* Compact Floating WhatsApp Button */
+  .floating-whatsapp {
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    bottom: 20px;
+    right: 20px;
+    border-radius: 50%;
+  }
+
+  .floating-whatsapp .whatsapp-btn-text {
+    display: none;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+}
+
+/* Extra Small Phones (max-width: 480px) */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .hero {
+    padding: 96px 0 44px;
+  }
+
+  .badge-pill {
+    font-size: 0.65rem;
+    padding: 5px 12px;
+    letter-spacing: 0.8px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.85rem, 8.5vw, 2.35rem);
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+
+  .hero-description {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 20px;
+  }
+
+  .hero-actions {
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .hero-actions .btn-primary,
+  .hero-actions .btn-whatsapp,
+  .hero-actions .btn-email {
+    padding: 13px 16px;
+    font-size: 0.9rem;
+  }
+
+  .hero-stats {
+    gap: 12px;
+    padding-top: 18px;
+  }
+
+  .stat-num {
+    font-size: 1.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+  }
+
+  .hero-img {
+    height: 350px;
+  }
+
+  .floating-badge {
+    padding: 6px 10px;
+    gap: 6px;
+    border-radius: 8px;
+    max-width: 200px;
+  }
+
+  .badge-icon {
+    font-size: 1rem;
+  }
+
+  .badge-title {
+    font-size: 0.74rem;
+  }
+
+  .badge-sub {
+    font-size: 0.64rem;
+  }
+
+  .badge-top-right {
+    top: 10px;
+    right: 10px;
+  }
+
+  .badge-bottom-left {
+    bottom: 10px;
+    left: 10px;
+  }
+
+  .about-card-main img {
+    height: 300px;
+  }
+
+  .about-card-sub img {
+    height: 200px;
+  }
+
+  .year-toggle-wrap {
+    flex-direction: column;
+    gap: 6px;
+    border-radius: var(--radius-md);
+  }
+
+  .year-toggle-btn {
+    width: 100%;
+    padding: 10px;
+    font-size: 0.82rem;
+  }
+
+  .gallery-item {
+    height: 230px;
+  }
+
+  .press-banner-title {
+    font-size: 1.25rem;
+  }
+
+  .press-banner-text {
+    font-size: 0.9rem;
+  }
+
+  .press-feature-banner {
+    padding: 20px 16px;
+  }
+
+  .contact-method-card {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  .method-icon-box {
+    width: 40px;
+    height: 40px;
+  }
+
+  .method-details strong {
+    font-size: 0.92rem;
+  }
+
+  .method-sub {
+    font-size: 0.8rem;
+  }
+
+  .contact-form-card {
+    padding: 20px 14px;
+  }
+
+  .form-title {
+    font-size: 1.25rem;
+  }
+
+  .form-sub {
+    font-size: 0.8rem;
+  }
+
+  .lightbox-modal {
+    padding: 16px;
+  }
+
+  .lightbox-close {
+    top: 16px;
+    right: 18px;
+    font-size: 2rem;
+  }
 }
