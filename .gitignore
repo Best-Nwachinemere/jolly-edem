@@ -1,0 +1,14 @@
+# Development & Scratch
+*.py
+reviews_patch.html
+extracted_media/
+assets_processed/
+slide_previews/
+slide_previews_updated/
+Jolly Edem_backup_original.pptx
+.DS_Store
+
+# Root loose photos (already organized in assets/images/)
+*.jpg
+*.jpeg
+!assets/**
